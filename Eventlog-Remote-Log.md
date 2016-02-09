@@ -1,0 +1,1 @@
+The remote log holds all events that have been made to objects that have already been synchronized with other devices (meaning objects that have been created before our current session).

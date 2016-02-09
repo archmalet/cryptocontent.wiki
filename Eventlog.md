@@ -3,8 +3,14 @@ The event log consists of multiple [[entries|eventlog-entry]].
 Cryptocontent uses two different logs locally for performance reasons and a single log which is shared among devices.
 Locally there is the [[local log|eventlog-local-log]] and the [[remote log|eventlog-remote-log]], the log that's shared among the devices and stored externally is called [[shared log|eventlog-shared-log]].
 
-## Class diagram
+## Class
 ![Eventlog Class Diagram](https://raw.githubusercontent.com/archmalet/cryptocontent/master/doc/eventlog_class.png)
+
+### Listpointers
+A HashMap with the ID of each device as key and the last known update of that device as value. This allows a device to quickly check where it has to add it's newly made changes.
+
+### Events
+A LinkedList of events consisting of a timestamp and an [[event entry|eventlog-entry]].
 
 ## Basic Synchronization
 1. Merge local log to hold just the create events for the objects with all

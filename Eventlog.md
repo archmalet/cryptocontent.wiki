@@ -19,7 +19,7 @@ Adds an [[event entry|eventlog-entry]] with a timestamp to [[events|eventlog#eve
 Removes an [[event entry|eventlog-entry]] from [[events|eventlog#events]] at the given index and returns the removed [[event entry|eventlog-entry]].
 
 ### insertAt(index, timestamp, event): void
-Same as [[add|eventlog#add]] but at a certain index.
+Same as [[add|eventlog#addtimestamp-event-void]] but at a certain index.
 
 ### get(index): Event
 Returns the [[event entry|eventlog-entry]] at the given index.

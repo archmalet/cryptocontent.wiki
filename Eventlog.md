@@ -2,6 +2,7 @@
 The event log consists of multiple [[entries|eventlog-entry]].
 
 Cryptocontent uses two different logs locally for performance reasons and a single log which is shared among devices.
+Locally there is the [[local log|eventlog-local-log]] and the [[remote log|eventlog-remote-log]], the log that's shared among the devices and stored externally is called [[shared log|eventlog-shared-log]].
 
 ### Local Log
 The local log consists of events on objects that have not been synchronized yet.

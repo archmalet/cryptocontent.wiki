@@ -10,8 +10,11 @@ A single entry consists of 3 parameters and the actual data in JSON format.
 
 ## Syntax
 * Create an object:
+
 ` <Timestamp> C <ObjectID> <JSON-data of whole object>`
 * Update an object:
+
 `<Timestamp> U <ObjectID> <JSON-data of changed parameters>`
 * Delete an object:
+
 `<Timestamp> D <ObjectID>`

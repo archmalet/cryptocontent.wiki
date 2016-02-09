@@ -4,19 +4,6 @@ The event log consists of multiple [[entries|eventlog-entry]].
 Cryptocontent uses two different logs locally for performance reasons and a single log which is shared among devices.
 Locally there is the [[local log|eventlog-local-log]] and the [[remote log|eventlog-remote-log]], the log that's shared among the devices and stored externally is called [[shared log|eventlog-shared-log]].
 
-### Local Log
-The local log consists of events on objects that have not been synchronized yet.
-Their timestamp will be created once the synchronization process starts so they
-will always have the latest time.
-
-### Remote Log
-The remote log holds all events that have been made to objects that have already
-been synchronized with other devices (meaning objects that have been created
-before our current session).
-
-### Shared Log
-The shared log is pulled from the file server or hosting provider that is used.
-
 ### Basic Synchronization
 1. Merge local log to hold just the create events for the objects with all
 parameters set to their latest update. Delete them from the log if they have

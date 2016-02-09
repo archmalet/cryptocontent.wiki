@@ -1,0 +1,1 @@
+The local log consists of events on objects that have not been synchronized yet. Their timestamp will be created once the synchronization process starts so they will always have the latest time.

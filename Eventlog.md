@@ -31,10 +31,10 @@ Returns the [[event entry|eventlog-entry]] at the given timestamp.
 Returns all the [[event entries|eventlog-entry]] in [[events|eventlog#events]] from the given index to the last element.
 
 ### addPointer(deviceid, int): void
-Adds a pointer to [[pointerlist|eventlog#pointerlist]] consisting of the ID of the device and the position of the device in [[events|eventlog#events]].
+Adds a pointer to [[listpointers|eventlog#listpointers]] consisting of the ID of the device and the position of the device in [[events|eventlog#events]].
 
 ### removePointer(deviceid): int
-Removes the entry for the given device from [[pointerlist|eventlog#pointerlist]] and returns the removed index.
+Removes the entry for the given device from [[listpointers|eventlog#listpointers]] and returns the removed index.
 
 ### static merge(log1, log2): Eventlog
 Returns a new Eventlog consisting of the merged version of log1 and log2. This means that the events in log1 and log2 are now in one List and ordered by their timestamp.

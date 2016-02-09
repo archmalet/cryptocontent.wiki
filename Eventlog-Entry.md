@@ -1,5 +1,7 @@
 A single entry consists of 3 parameters and the actual data in JSON format.
 
+![Event Class Diagram](https://raw.githubusercontent.com/archmalet/cryptocontent/master/doc/event_class.png)
+
 ## Parameters
 * Event type
   * **C**reate

@@ -1,8 +1,7 @@
 ## The event log
 The event log consists of multiple [[entries|eventlog-entry]].
 
-Cryptocontent uses two different log files locally for performance reasons and
-a single log which is shared among devices.
+Cryptocontent uses two different logs locally for performance reasons and a single log which is shared among devices.
 
 ### Local Log
 The local log consists of events on objects that have not been synchronized yet.

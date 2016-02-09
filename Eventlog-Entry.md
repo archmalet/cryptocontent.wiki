@@ -3,9 +3,9 @@ A single entry consists of 3 parameters and the actual data in JSON format.
 ## Parameters
 * Timestamp
 * Event type
-** **C**reate
-** **U**pdate
-** **D**elete
+  * **C**reate
+  * **U**pdate
+  * **D**elete
 * Object ID
 
 ## Syntax

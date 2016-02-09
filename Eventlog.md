@@ -12,6 +12,33 @@ A HashMap with the ID of each device as key and the last known update of that de
 ### Events
 A LinkedList of events consisting of a timestamp and an [[event entry|eventlog-entry]].
 
+### add(timestamp, event): void
+Adds an [[event entry|eventlog-entry]] with a timestamp to [[events|eventlog#events]].
+
+### remove(index): Event
+Removes an [[event entry|eventlog-entry]] from [[events|eventlog#events]] at the given index and returns the removed [[event entry|eventlog-entry]].
+
+### insertAt(index, timestamp, event): void
+Same as [[add|eventlog#add]] but at a certain index.
+
+### get(index): Event
+Returns the [[event entry|eventlog-entry]] at the given index.
+
+### get(timestamp): Event
+Returns the [[event entry|eventlog-entry]] at the given timestamp.
+
+### getFrom(index): LinkedList<Timestamp, Event>
+Returns all the [[event entries|eventlog-entry]] in [[events|eventlog#events]] from the given index to the last element.
+
+### addPointer(deviceid, int): void
+Adds a pointer to [[pointerlist|eventlog#pointerlist]] consisting of the ID of the device and the position of the device in [[events|eventlog#events]].
+
+### removePointer(deviceid): int
+Removes the entry for the given device from [[pointerlist|eventlog#pointerlist]] and returns the removed index.
+
+### static merge(log1, log2): Eventlog
+Returns a new Eventlog consisting of the merged version of log1 and log2. This means that the events in log1 and log2 are now in one List and ordered by their timestamp.
+
 ## Basic Synchronization
 1. Merge local log to hold just the create events for the objects with all
 parameters set to their latest update. Delete them from the log if they have

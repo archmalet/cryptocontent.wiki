@@ -1,10 +1,12 @@
-## The event log
 The event log consists of multiple [[entries|eventlog-entry]].
 
 Cryptocontent uses two different logs locally for performance reasons and a single log which is shared among devices.
 Locally there is the [[local log|eventlog-local-log]] and the [[remote log|eventlog-remote-log]], the log that's shared among the devices and stored externally is called [[shared log|eventlog-shared-log]].
 
-### Basic Synchronization
+## Class diagram
+![Eventlog Class Diagram](https://raw.githubusercontent.com/archmalet/cryptocontent/master/doc/eventlog_class.png)
+
+## Basic Synchronization
 1. Merge local log to hold just the create events for the objects with all
 parameters set to their latest update. Delete them from the log if they have
 been deleted.
@@ -21,17 +23,17 @@ is correctly ordered by the timestamp. *Is this useful?*
 9. Remove timed lock
 10. Update data structure according to shared log.
 
-### Example
+## Example
 In this example we create 2 objects locally and make updates on 3 remote objects.
 
-#### Creation of local objects
+### Creation of local objects
 
 | Local Log | Remote Log | Shared Log |
 |---|---|---|
 | C 1234:object data | | |
 | C 1235:object data | | |
 
-### Update operations on remote objects
+## Update operations on remote objects
 
 | Local Log | Remote Log | Shared Log |
 |---|---|---|
@@ -40,7 +42,7 @@ In this example we create 2 objects locally and make updates on 3 remote objects
 | | *TS_3* U 1444:changed params | |
 | | *TS_4* U 2236:changed params | |
 
-#### Operations on local objects
+### Operations on local objects
 
 | Local Log | Remote Log | Shared Log |
 |---|---|---|
@@ -51,7 +53,7 @@ In this example we create 2 objects locally and make updates on 3 remote objects
 | U 1234:changed params | | |
 | D 1235: | | |
 
-#### Merge Local Log
+### Merge Local Log
 Object 1235 has been deleted at the end, so we don't need to create it. Creation
 of object 1234 has been changed to reflect the later updates.
 
@@ -62,7 +64,7 @@ of object 1234 has been changed to reflect the later updates.
 | | *TS_3* U 1444:changed params | |
 | | *TS_4* U 2236:changed params | |
 
-#### Merge Remote Log
+### Merge Remote Log
 
 | Local Log | Remote Log | Shared Log |
 |---|---|---|
@@ -70,7 +72,7 @@ of object 1234 has been changed to reflect the later updates.
 | | *TS_3* U 1444:changed params | |
 | | *TS_4* U 2236:changed params | |
 
-#### Retrieve Shared Log
+### Retrieve Shared Log
 *TS_S* represents the last saved timestamp of our device, so we are only
 interested in lines below this line.
 
@@ -80,7 +82,7 @@ interested in lines below this line.
 | | *TS_3* U 1444:changed params | *TS_5* U 2236:changed params |
 | | *TS_4* U 2236:changed params | *TS_6* U 1515:changed params|
 
-#### Merge Remote Log and Shared Log
+### Merge Remote Log and Shared Log
 Imagine the following timestamp order (smaller timestamps occurred first): TS_2
 < TS_3 < TS_5 < TS_6 < TS_4
 
@@ -93,7 +95,7 @@ Imagine the following timestamp order (smaller timestamps occurred first): TS_2
 | | | *TS_6* U 1515:changed params|
 | | | *TS_4* U 2236:changed params |
 
-#### Merge Local Log and Shared Log
+### Merge Local Log and Shared Log
 Timestamp order: TS_2 < TS_3 < TS_5 < TS_6 < TS_4 < TS_7
 
 | Local Log | Remote Log | Shared Log |

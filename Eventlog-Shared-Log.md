@@ -1,0 +1,1 @@
+The shared log is pulled from the file server or hosting provider that is used.
